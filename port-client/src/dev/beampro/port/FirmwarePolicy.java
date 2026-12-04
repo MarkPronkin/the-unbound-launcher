@@ -6,7 +6,7 @@ import java.util.Locale;
 public final class FirmwarePolicy {
     public static final String UPDATER = "https://www.xreal.com/ota/";
     public static final String ROG_UPDATER = "https://rog.asus.com/glasses/rog-xreal-r1/helpdesk_bios/";
-    public static final String VERIFIED_ON = "2026-10-29";
+    public static final String VERIFIED_ON = "2026-12-04";
     public static final String ROG_VERIFIED_ON = "2026-10-30";
 
     public interface Reader { String read(int component) throws Exception; }
@@ -29,13 +29,22 @@ public final class FirmwarePolicy {
     static final class Profile {
         final String model, updater;
         final int[] components;
-        final String[] versions;
+        final String[] versions, previousVersions;
         Profile(String model, int[] components, String... versions) {
             this(model,UPDATER,components,versions);
         }
         Profile(String model, String updater, int[] components, String... versions) {
-            this.model=model;this.updater=updater;this.components=components;this.versions=versions;
+            this(model, updater, components, versions, null);
         }
+        Profile(String model, String updater, int[] components, String[] versions, String[] previousVersions) {
+            this.model=model;this.updater=updater;this.components=components;this.versions=versions;
+            this.previousVersions=previousVersions;
+        }
+    }
+
+    private static Profile oneSeries(String model, String dsp, String... previousVersions) {
+        return new Profile(model, UPDATER, new int[]{6,1,3},
+                new String[]{"2.1.0.20261111160643", "15.1.03.714_20261119", dsp}, previousVersions);
     }
 
     // XREAL's public stable updater, checked on VERIFIED_ON:
@@ -52,15 +61,15 @@ public final class FirmwarePolicy {
             case 3: return new Profile("XREAL Air 2 Pro", new int[]{1,2,3}, "09.1.00.180_20240507", "1140", "09.A.00.001_20230615");
             case 4: return new Profile("XREAL Air 2", new int[]{1,2,3}, "09.1.00.180_20240507", "1140", "09.A.00.001_20230615");
             case 5: return new Profile("XREAL Air 2 Ultra", new int[]{1,2,3}, "12.1.00.498_20241115", "1140", "09.A.00.001_20230615");
-            case 6: return new Profile("XREAL One Pro", new int[]{6,1,3},
+            case 6: return oneSeries("XREAL One Pro", "15.A.01.103_20260710",
                     "1.9.1.20260914175625", "15.1.03.603_20260914", "15.A.01.097_20250430");
-            case 7: return new Profile("XREAL One", new int[]{6,1,3},
+            case 7: return oneSeries("XREAL One", "15.A.00.069_20241211",
                     "1.9.1.20260914175625", "15.1.03.603_20260914", "15.A.00.069_20241211");
-            case 9: return new Profile("XREAL 1S", new int[]{6,1,3},
+            case 9: return oneSeries("XREAL 1S", "15.A.01.103_20260710",
                     "1.9.1.20260914175625", "15.1.03.603_20260914", "15.A.01.097_20250430");
             case 10: case 11: return new Profile(type==10?"xbx a01":"xbx a01+", new int[]{1,2,7,9},
                     "19.1.01.125_20260624", "001C", "0425103S0425103H00425103H10425103C0425103E0425103G", "OSD.V0013");
-            case 20: return new Profile("XREAL 1 Pro+", new int[]{6,1,3},
+            case 20: return oneSeries("XREAL 1 Pro+", "15.A.01.103_20260710",
                     "2.0.0.20260920102250", "15.1.03.643_20261010", "15.A.01.103_20260710");
             // ASUS stable package ASUS_R1_MCM103.104.zip (2026-10-08), checked on
             // ROG_VERIFIED_ON. The .104 is the dock; the glasses are MCM103.
@@ -77,21 +86,26 @@ public final class FirmwarePolicy {
         Profile p=profile(type);
         if(p==null) return unavailable(type,"This glasses model has no verified stable firmware recommendation.");
         String primary="Not readable";
+        String[] release=p.versions;
         for(int i=0;i<p.components.length;i++) {
             int component=p.components[i];
             String actual;
             try { actual=clean(reader.read(component)); }
             catch(Exception error) {
-                return new Result(Status.UNVERIFIED,p.model,"Not readable",p.versions[i]+" · stable",
+                return new Result(Status.UNVERIFIED,p.model,"Not readable",release[i]+" · stable",
                         "Could not read the glasses’ "+label(component)+" firmware. Compatibility could not be verified.",p.updater);
             }
-            if(i==0) primary=actual.isEmpty()?"Not readable":actual;
-            if(!matches(actual,p.versions[i])) return new Result(actual.isEmpty()?Status.UNVERIFIED:Status.MISMATCH,p.model,
-                    actual.isEmpty()?"Not readable":actual, p.versions[i]+" · stable",
-                    label(component)+" firmware "+(actual.isEmpty()?"could not be read.":"does not match the recommended stable release.")
-                    +(actual.isEmpty()?" Compatibility could not be verified.":" Only the exact recommended release is supported."),p.updater);
+            if(i==0) {
+                primary=actual.isEmpty()?"Not readable":actual;
+                // The One-series software build selects a complete MCU/DSP pair.
+                if(p.previousVersions!=null && matches(actual,p.previousVersions[0])) release=p.previousVersions;
+            }
+            if(!matches(actual,release[i])) return new Result(actual.isEmpty()?Status.UNVERIFIED:Status.MISMATCH,p.model,
+                    actual.isEmpty()?"Not readable":actual, release[i]+" · stable",
+                    label(component)+" firmware "+(actual.isEmpty()?"could not be read.":"does not match a verified stable release for this configuration.")
+                    +(actual.isEmpty()?" Compatibility could not be verified.":" All components must match the same release."),p.updater);
         }
-        return new Result(Status.SUPPORTED,p.model,primary,p.versions[0]+" · stable","Firmware matches the recommended stable release.",p.updater);
+        return new Result(Status.SUPPORTED,p.model,primary,p.versions[0]+" · stable","Firmware matches a verified stable release.",p.updater);
     }
 
     public static Result unavailable(int type, String detail) {

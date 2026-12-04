@@ -17,7 +17,7 @@ class AppVersionTests(unittest.TestCase):
         self.assertEqual(base, {"version_name": "2.2.2", "version_code": 2873})
         version = load_version()
         self.assertEqual(version["version_name"], "0.3.1 beta")
-        self.assertGreater(version["version_code"], 2977)
+        self.assertGreater(version["version_code"], 2978)
         updated = patch_manifest_version(self.original, version)
         self.assertEqual(manifest_version(updated), version)
         self.assertEqual(patch_manifest_version(updated, version), updated)

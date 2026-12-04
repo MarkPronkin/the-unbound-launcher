@@ -172,16 +172,18 @@ an ordinary app creates. That prototype is shelved for now. See the
   data so Android can retain the shell helper after Wireless debugging stops.
 - About 1 GB of storage. The APK contains XREAL's full Unity scene.
 
-Before AR initialization, the launcher reads the glasses firmware over USB and
-checks it against the exact stable release recommended for that model. Older,
-newer, beta, unknown or unreadable firmware pauses startup on a full-screen
-warning with the official updater link and an **Exit** button. The small
+Before AR initialization, the launcher reads the glasses firmware over USB.
+Starting with build 2979, XREAL One-series glasses can use either the November
+2.1.0 release or the previously supported stable release for their model.
+All components must match the same release. Unrecognized or unreadable firmware
+pauses startup on a full-screen warning with the official updater link and an
+**Exit** button. The small
 **I know it won’t work; continue regardless** action overrides the check for
 that connection only after a confirmed mismatch. Unreadable or timed-out checks
 display **Firmware check paused** and explain that the firmware may already be
 current. **Continue without verification** becomes available after the read
 finishes; Exit is always available. Reconnecting checks again. Recommendations are pinned to
-the official stable updater as checked on 2026-10-29; the launcher does not flash
+the official stable updater as checked on 2026-12-04; the launcher does not flash
 firmware. See the [firmware gate notes](reports/firmware-gate.md).
 
 ## Install and set up

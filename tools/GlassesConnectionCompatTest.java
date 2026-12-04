@@ -330,6 +330,7 @@ public final class GlassesConnectionCompatTest {
             p=fixture();m=XREALManager.instance;m.mGlassesType=6;
             Context.usb.devices.put("glasses",new UsbDevice(0x0b05,product));
             m.mOtaManager.mcu="MCM103";m.mOtaManager.software="1.9.0.20260709183133";
+            m.mOtaManager.dsp="15.A.01.097_20250430";
             GlassesConnectionCompat.begin(p);Handler.advance(0);
             check(m.mOtaManager.reads.equals(java.util.Arrays.asList(1,6,3)),"Both R1 USB identities reach the actual firmware reader");
             check(FirmwareWarningView.last==null&&m.starts==1&&p.success==1,"ASUS R1 firmware passes its own policy without an override");
@@ -352,6 +353,7 @@ public final class GlassesConnectionCompatTest {
         p=fixture();m=XREALManager.instance;m.mGlassesType=6;m.nextResult=2;
         Context.usb.devices.put("glasses",new UsbDevice(0x0b05,0x1d9c));
         m.mOtaManager.mcu="MCM103";m.mOtaManager.software="1.9.0.20260709183133";
+        m.mOtaManager.dsp="15.A.01.097_20250430";
         GlassesConnectionCompat.begin(p);Handler.advance(0);
         dev.beampro.settings.AutoConnect.manual=true;Context.usb.permission=false;
         Context.usb.devices.put("glasses",new UsbDevice(0x0b05,0x1d9d));Handler.advance(2000);

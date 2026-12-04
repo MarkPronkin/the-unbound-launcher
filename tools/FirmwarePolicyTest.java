@@ -3,7 +3,42 @@ package dev.beampro.port;
 public final class FirmwarePolicyTest {
     static int checks;
     static void require(boolean value,String detail){checks++;if(!value)throw new AssertionError(detail);}
+    static FirmwarePolicy.Result oneSeries(int type, String software, String mcu, String dsp) {
+        return FirmwarePolicy.check(type, component -> {
+            switch (component) {
+                case 6: return software;
+                case 1: return mcu;
+                case 3: return dsp;
+                default: throw new AssertionError("Unexpected One-series component " + component);
+            }
+        });
+    }
+
+    static void checkOneSeriesReleases() {
+        String software = "2.1.0.20261111160643", mcu = "15.1.03.714_20261119";
+        String oneDsp = "15.A.00.069_20241211", proDsp = "15.A.01.103_20260710";
+        for (int type : new int[]{6, 7, 9, 20}) {
+            String dsp = type == 7 ? oneDsp : proDsp;
+            String previousSoftware = type == 20 ? "2.0.0.20260920102250" : "1.9.1.20260914175625";
+            String previousMcu = type == 20 ? "15.1.03.643_20261010" : "15.1.03.603_20260914";
+            String previousDsp = type == 6 || type == 9 ? "15.A.01.097_20250430" : dsp;
+            require(oneSeries(type, software, mcu, dsp).supported, "November stable release for model " + type);
+            require(oneSeries(type, previousSoftware, previousMcu, previousDsp).supported, "Previous stable release for model " + type);
+            require(!oneSeries(type, software, mcu, type == 7 ? proDsp : oneDsp).supported, "Reject another model's DSP");
+            require(!oneSeries(type, software, previousMcu, previousDsp).supported, "Reject new software with old components");
+            require(!oneSeries(type, previousSoftware, mcu, dsp).supported, "Reject old software with new components");
+            if (!previousDsp.equals(dsp)) {
+                require(!oneSeries(type, software, mcu, previousDsp).supported, "Reject the previous DSP on the new release");
+            }
+            FirmwarePolicy.Result beta = oneSeries(type, software + "-beta", mcu, dsp);
+            require(!beta.supported && beta.recommended.equals(software + " · stable"), "Recommend the current release for unrecognized software");
+        }
+        require(!oneSeries(7, "2.0.0.20260920102250", "15.1.03.643_20261010", proDsp).supported,
+                "The previous 1 Pro+ release does not apply to One");
+    }
+
     public static void main(String[] args) {
+        checkOneSeriesReleases();
         for(int type:new int[]{2,3,4,5,6,7,9,10,11,20,1003}) {
             FirmwarePolicy.Profile p=FirmwarePolicy.profile(type);
             int[] reads={0};
@@ -44,7 +79,6 @@ public final class FirmwarePolicyTest {
         require(FirmwarePolicy.unavailable(1003,"Read timed out").updater.equals(FirmwarePolicy.ROG_UPDATER),"R1 read timeouts retain the ASUS updater");
         require(FirmwarePolicy.check(1003,c->{throw new java.io.IOException();}).updater.equals(FirmwarePolicy.ROG_UPDATER),"R1 read errors retain the ASUS updater");
         require(FirmwarePolicy.unavailable(6,"Read timed out").updater.equals(FirmwarePolicy.UPDATER),"XREAL models retain the XREAL updater");
-        require(FirmwarePolicy.profile(20).versions[0].startsWith("2.0.0."),"Model-specific stable 2.0.0 is not confused with One's beta");
         System.out.println("PASS firmware policy assertions: "+checks);
     }
 }

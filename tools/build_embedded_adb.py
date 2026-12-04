@@ -424,11 +424,11 @@ def main():
                             'model_sku_preserved':True,'forced_update_ui_bypassed':True,
                             'low_level_flash_and_boot_guards_retained':True,'hardware_validation':'pending'}
         report['firmware_gate']={'before_sdk_initialization':True,'read_only_usb':True,
-                                'recommendations_verified_on':'2026-10-29','exact_per_model_stable_release':True,
+                                'recommendations_verified_on':'2026-12-04','exact_per_model_stable_release':True,
                                 'rog_r1':{'release':'MCM103','pilot':'1.9.0.20260709183133',
                                           'dsp':'15.A.01.097_20250430','verified_on':'2026-10-30',
                                           'updater':'https://rog.asus.com/glasses/rog-xreal-r1/helpdesk_bios/'},
-                                'older_newer_beta_or_unreadable_pauses':True,'override':'current connection only',
+                                'unlisted_mixed_or_unreadable_pauses':True,'override':'current connection only',
                                 'screen':'full-screen firmware warning with updater, Exit and small explicit override',
                                 'hardware_validation':'pending'}
     if not args.test_only:

@@ -121,10 +121,10 @@ STUBS.update({
        public static class FakeOta {public int skuCalls;public Runnable onSecondSku,onRead;public String software, mcu, dsp;
          public boolean readFailure;public java.util.List<Integer> reads=new java.util.ArrayList<>();
          public String readFWVersion(int c){reads.add(c);if(onRead!=null){Runnable r=onRead;onRead=null;r.run();}
-           if(readFailure)throw new IllegalStateException("USB read failed");boolean plus=instance.mGlassesType==20;
-           if(c==6)return software!=null?software:plus?"2.0.0.20260920102250":"1.9.1.20260914175625";
-           if(c==1)return mcu!=null?mcu:plus?"15.1.03.643_20261010":"15.1.03.603_20260914";
-           if(c==3)return dsp!=null?dsp:plus?"15.A.01.103_20260710":instance.mGlassesType==7?"15.A.00.069_20241211":"15.A.01.097_20250430";
+           if(readFailure)throw new IllegalStateException("USB read failed");
+           if(c==6)return software!=null?software:"2.1.0.20261111160643";
+           if(c==1)return mcu!=null?mcu:"15.1.03.714_20261119";
+           if(c==3)return dsp!=null?dsp:instance.mGlassesType==7?"15.A.00.069_20241211":"15.A.01.103_20260710";
            throw new AssertionError("unexpected firmware component "+c);}
          public String getSku(){if(reads.isEmpty())throw new AssertionError("SKU read before firmware");skuCalls++;if(skuCalls==2&&onSecondSku!=null)onSecondSku.run();return "L";}
          public int getOtaNum(String s){throw new AssertionError("OTA update probe during AR startup");}}
