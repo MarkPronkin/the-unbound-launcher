@@ -1,45 +1,35 @@
-# Unbound Launcher 0.3.1 beta
+# Unbound Launcher 0.3.2 beta
 
-November 19, 2026 · Android build **2978**
+December 4, 2026 · Android build **2980**
 
-## Changes since 0.3.0 beta
+## Changes since 0.3.1 beta
 
-- **Choose when to enter AR Space.** Turn on **Settings → Disable auto connect**
-  to leave your glasses in the phone’s default display mode when you plug them
-  in. Open Unbound and tap **Enter AR Space** when you want to start a session.
-  Automatic entry is the default on new installs. If you previously selected
-  **Start in screen mirroring**, the update carries that preference forward
-  by enabling **Disable auto connect**.
-- **Mute the XREAL Eye recording-start cue.** **Settings → Experimental →
-  Disable XREAL Eye shutter sound** now mutes both the photo shutter and the
-  cue at the start of a video. The recording-stop cue still plays. The setting
-  takes effect immediately.
+Unbound now recognizes XREAL’s November 23 stable firmware,
+**2.1.0.20261111160643**, on One, One Pro, 1S and 1 Pro+. This fixes the
+unsupported-firmware warning that appeared after updating the glasses.
+The launcher also accepts the previously supported stable release for each
+model. Unknown releases or mismatched software, MCU and DSP versions still
+show a warning.
 
 ## Installing or upgrading
 
-Download **the-unbound-launcher-0.3.1-beta.apk** from the release assets, or
-use **Settings → About → Check for updates**. The APK is about 1 GB. You can
-upgrade in place from 0.3.0 beta or 0.1.1–0.2.6 alpha and keep your app data,
-pairing and settings.
-
-After updating, connect to Wi-Fi, open **Settings → On-device ADB → Connect
-and start** to restart the helper, then reconnect your glasses. For first-time
-setup or migration from 0.1.0 alpha and older My Glasses ports, see the
-[installation guide](https://github.com/MarkPronkin/the-unbound-launcher/blob/v0.3.1-beta/README.md#install-and-set-up).
+Install **the-unbound-launcher-0.3.2-beta.apk** from the release assets or use
+**Settings → About → Check for updates**. Build 2980 updates 0.3.1 beta and
+the local firmware-fix build 2979 in place, preserving app data, settings and
+pairing. On Wi-Fi, restart the helper under **Settings → On-device ADB →
+Connect and start**, then reconnect the glasses. [Installation guide](https://github.com/MarkPronkin/the-unbound-launcher/blob/v0.3.2-beta/README.md#install-and-set-up)
 
 ## Validation
 
-All 274 host regression tests passed. The APK passed v3 signature verification
-and 16 KB ZIP alignment checks. Its signing certificate matches 0.3.0 beta.
+All 274 host regression tests passed. On an Android 13 ARM64 emulator, the
+signed APK upgraded both the published 0.3.1 beta (2978) and the local hotfix
+(2979). Both upgrades preserved the app UID and original install time, and
+the launcher opened successfully. The APK passed v3 signature verification
+and 16 KB ZIP alignment checks.
 
-On an Android 13 emulator, the signed APK upgraded 0.3.0 beta in place,
-retained the app’s UID and original install time, and opened successfully.
-The old mirroring preference migrated to **Disable auto connect**. All 19
-settings UI checks and 47 capture-option checks passed.
-
-Physical-glasses testing of build 2978 is pending. Earlier results are listed
-by phone, glasses and build in the
-[compatibility table](https://github.com/MarkPronkin/the-unbound-launcher/blob/v0.3.1-beta/README.md#status).
+Read-only USB checks on a physical XREAL One confirmed all three firmware
+versions. Full AR startup with this firmware on build 2980 still needs a
+physical test. [Firmware check details](https://github.com/MarkPronkin/the-unbound-launcher/blob/v0.3.2-beta/reports/firmware-gate.md)
 
 Unbound Launcher is an independent, fan-made project based on XREAL’s Beam Pro
 software. XREAL retains the rights to its code and artwork. The APK includes

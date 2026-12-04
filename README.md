@@ -15,7 +15,7 @@ you smoothly.
 > XREAL. It builds on XREAL's original Beam Pro software. All rights to that
 > software remain with XREAL.
 
-[Download 0.3.1 beta](https://github.com/MarkPronkin/the-unbound-launcher/releases/tag/v0.3.1-beta)
+[Download 0.3.2 beta](https://github.com/MarkPronkin/the-unbound-launcher/releases/tag/v0.3.2-beta)
 · [Changelog](RELEASE_NOTES.md)
 · [Website](https://markpronkin.github.io/the-unbound-launcher/)
 · [Discord community](https://discord.gg/J7t64xupfQ)
@@ -55,7 +55,7 @@ actually been tested.
 
 ## Status
 
-The current release is **0.3.1 beta (build 2978)**, released November 19, 2026.
+The current release is **0.3.2 beta (build 2980)**, released December 4, 2026.
 The table records the build and hardware behind each result. The last public
 alpha passed an app-launch retest on OnePlus 15 / XREAL One. A later development
 build restored 1080p120 after failed display tests on Nubia NX809J / One Pro.
@@ -173,8 +173,8 @@ an ordinary app creates. That prototype is shelved for now. See the
 - About 1 GB of storage. The APK contains XREAL's full Unity scene.
 
 Before AR initialization, the launcher reads the glasses firmware over USB.
-Starting with build 2979, XREAL One-series glasses can use either the November
-2.1.0 release or the previously supported stable release for their model.
+With 0.3.2 beta, XREAL One-series glasses can use either the November 2.1.0
+release or the previously supported stable release for their model.
 All components must match the same release. Unrecognized or unreadable firmware
 pauses startup on a full-screen warning with the official updater link and an
 **Exit** button. The small
@@ -188,13 +188,12 @@ firmware. See the [firmware gate notes](reports/firmware-gate.md).
 
 ## Install and set up
 
-Install **`the-unbound-launcher-0.3.1-beta.apk`** (Android build **2978**).
-You can now leave connected glasses in your phone’s default display mode and
-enter AR Space manually. The optional XREAL Eye shutter-sound setting also
-mutes the cue at the start of a video. See the [release notes](RELEASE_NOTES.md).
+Install **`the-unbound-launcher-0.3.2-beta.apk`** (Android build **2980**).
+This version recognizes XREAL One-series firmware 2.1.0 and keeps support for
+the previous stable release. See the [release notes](RELEASE_NOTES.md).
 
-**Upgrade in place from 0.3.0 beta or 0.1.1–0.2.6 alpha**, including the
-withdrawn 0.2.4 alpha and development builds through 2977. The package
+**Upgrade in place from 0.3.0–0.3.1 beta or 0.1.1–0.2.6 alpha**, including the
+withdrawn 0.2.4 alpha and development builds through 2979. The package
 `dev.markpronkin.unbound` and signing certificate carry forward, preserving
 app data, pairing and settings. Use **Settings → About → Check for updates** or
 install the APK directly. On Wi-Fi, restart the updated helper under
@@ -559,12 +558,12 @@ force-add ignored files. Ignore rules do not remove files already tracked by Git
 
 ### Launch package
 
-The local upload package is in `artifacts/releases/v0.3.1-beta/`. Upload the
+The local upload package is in `artifacts/releases/v0.3.2-beta/`. Upload the
 versioned APK and its SHA-256 checksum as GitHub Release assets under tag
-`v0.3.1-beta`, marked as a prerelease. Use the [release notes](RELEASE_NOTES.md)
+`v0.3.2-beta`, marked as a prerelease. Use the [release notes](RELEASE_NOTES.md)
 for the description. APKs and signing keys stay outside Git history.
 
-The public version is **0.3.1 beta**, Android build **2978**. The app manifest
+The public version is **0.3.2 beta**, Android build **2980**. The app manifest
 and About screen read their version from `version.json`. The local release
 directory holds the APK, checksum and validation receipts.
 
@@ -592,7 +591,7 @@ earlier stages during an ordinary version update.
 python3 tools/build_embedded_adb.py
 
 # Verify and test
-python3 tools/verify_embedded_adb.py artifacts/unbound-launcher-0.3.1-beta/the-unbound-launcher.apk
+python3 tools/verify_embedded_adb.py artifacts/unbound-launcher-0.3.2-beta/the-unbound-launcher.apk
 python3 -m unittest discover -s tools -p 'test_*.py' -v
 ```
 
